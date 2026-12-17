@@ -113,13 +113,13 @@ impl RaylibAudio {
         ffi::AttachAudioMixedProcessor(Some(processor));
     }
 
-    /// Detach a previously-attached mixed processor. `processor` must be
-    /// the same function pointer you passed to
-    /// [`attach_audio_mixed_processor`].
+    /// Detach a previously-attached mixed processor. `processor` must be the
+    /// same function pointer you passed to
+    /// [`attach_audio_mixed_processor`](Self::attach_audio_mixed_processor).
     ///
     /// # Safety
     ///
-    /// See [`attach_audio_mixed_processor`].
+    /// See [`attach_audio_mixed_processor`](Self::attach_audio_mixed_processor).
     #[inline]
     pub unsafe fn detach_audio_mixed_processor(
         &self,
@@ -670,19 +670,19 @@ impl<'aud> AudioStream<'aud> {
 
     /// Attach a raw audio-thread processor callback to this stream.
     ///
-    /// `processor` is invoked from the miniaudio worker thread with a
-    /// `*mut c_void` pointing at interleaved `f32` stereo samples (so
-    /// `frames * 2` f32s total). Pass the same function pointer to
-    /// [`detach_audio_stream_processor`] to remove it later.
+    /// `processor` is invoked from the miniaudio worker thread with a `*mut
+    /// c_void` pointing at interleaved `f32` stereo samples (so `frames * 2`
+    /// f32s total). Pass the same function pointer to
+    /// [`detach_audio_stream_processor`](Self::detach_audio_stream_processor)
+    /// to remove it later.
     ///
     /// # Safety
     ///
     /// Your callback runs concurrently with the rest of your program on
     /// raylib's audio thread. Any state it touches must be synchronized
-    /// (lock-free queues, atomics) and must outlive the stream. We don't
-    /// store a closure, so you are responsible for making sure the
-    /// function pointer stays valid and behaves for as long as it's
-    /// attached.
+    /// (lock-free queues, atomics) and must outlive the stream. We don't store
+    /// a closure, so you are responsible for making sure the function pointer
+    /// stays valid and behaves for as long as it's attached.
     #[inline]
     pub unsafe fn attach_audio_stream_processor(
         &self,
@@ -693,11 +693,12 @@ impl<'aud> AudioStream<'aud> {
 
     /// Detach a previously-attached processor from this stream. `processor`
     /// must be the same function pointer you passed to
-    /// [`attach_audio_stream_processor`].
+    /// [`attach_audio_stream_processor`](Self::attach_audio_stream_processor).
     ///
     /// # Safety
     ///
-    /// See [`attach_audio_stream_processor`].
+    /// See
+    /// [`attach_audio_stream_processor`](Self::attach_audio_stream_processor).
     #[inline]
     pub unsafe fn detach_audio_stream_processor(
         &self,

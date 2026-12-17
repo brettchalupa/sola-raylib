@@ -401,8 +401,8 @@ pub trait RaylibMesh: AsRef<ffi::Mesh> + AsMut<ffi::Mesh> {
     ///
     /// Must be called on the main thread while a valid raylib context exists.
     /// `index` must identify a valid buffer that has previously been uploaded
-    /// with [`upload`], and `offset + data.len()` must not exceed the size of
-    /// that buffer on the GPU.
+    /// with [`upload`](Self::upload), and `offset + data.len()` must not exceed
+    /// the size of that buffer on the GPU.
     unsafe fn update_buffer<A>(&mut self, index: i32, data: &[u8], offset: i32) {
         ffi::UpdateMeshBuffer(
             *self.as_ref(),

@@ -396,18 +396,19 @@ where
     }
 
     /// Sets the source/destination factors and equation used by
-    /// [`BlendMode::BLEND_CUSTOM`]. Factors and equation are raw GL enum
-    /// values (see the `RL_*` constants, e.g. [`ffi::RL_SRC_ALPHA`]).
+    /// [`BlendMode::BLEND_CUSTOM`](ffi::BlendMode::BLEND_CUSTOM). Factors and
+    /// equation are raw GL enum values (see the `RL_*` constants, e.g.
+    /// [`ffi::RL_SRC_ALPHA`]).
     fn set_blend_factors(&mut self, gl_src_factor: i32, gl_dst_factor: i32, gl_equation: i32) {
         unsafe { ffi::rlSetBlendFactors(gl_src_factor, gl_dst_factor, gl_equation) }
     }
 
     /// Like [`set_blend_factors`](RaylibBlendModeExt::set_blend_factors) but
     /// with independent color and alpha factors, used by
-    /// [`BlendMode::BLEND_CUSTOM_SEPARATE`]. Lets you blend color normally
-    /// while controlling the destination alpha separately (e.g. keeping a
-    /// render texture opaque). Values are raw GL enum values (the `RL_*`
-    /// constants).
+    /// [`BlendMode::BLEND_CUSTOM_SEPARATE`](ffi::BlendMode::BLEND_CUSTOM_SEPARATE).
+    /// Lets you blend color normally while controlling the destination alpha
+    /// separately (e.g. keeping a render texture opaque). Values are raw GL
+    /// enum values (the `RL_*` constants).
     fn set_blend_factors_separate(
         &mut self,
         gl_src_rgb: i32,
@@ -622,7 +623,8 @@ pub trait RaylibDraw {
         }
     }
 
-    /// Draw lines sequence    #[inline]
+    /// Draw lines sequence
+    #[inline]
     fn draw_line_strip(&mut self, points: &[Vector2], color: impl Into<ffi::Color>) {
         unsafe {
             ffi::DrawLineStrip(
