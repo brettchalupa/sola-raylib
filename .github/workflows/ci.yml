@@ -229,3 +229,25 @@ jobs:
 
       - name: Build --features wayland
         run: cargo build -p sola-raylib --features wayland
+
+  docs:
+    # similar to docs.rs build process
+    name: docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: docs-ubuntu
+
+      - name: Build docs (DOCS_RS=1)
+        env:
+          DOCS_RS: 1
+          RUSTDOCFLAGS: "--cfg docsrs"
+        run: cargo doc --no-deps --workspace

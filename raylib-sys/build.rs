@@ -723,6 +723,14 @@ fn main() {
     if is_directory_empty(raylib_src) {
         panic!("raylib source does not exist in: `raylib-sys/raylib`. Please copy it in");
     }
+
+    // Return early and skip C build steps to optimize docs.rs generation
+    if env::var_os("DOCS_RS").is_some() {
+        #[cfg(feature = "bindgen")]
+        gen_bindings();
+        return;
+    }
+
     build_with_cmake(raylib_src);
 
     gen_bindings();
@@ -737,6 +745,12 @@ fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=./binding/binding.h");
     emit_env_change_triggers();
+    if env::var_os("DOCS_RS").is_some() {
+        #[cfg(feature = "bindgen")]
+        gen_bindings();
+        return;
+    }
+
     let target = env::var("TARGET").expect("Cargo build scripts always have TARGET");
 
     configure_windows_msvc_env(&target);
@@ -766,6 +780,7 @@ fn emit_env_change_triggers() {
     for name in [
         "ANDROID_NDK_HOME",
         "CMAKE_GENERATOR",
+        "DOCS_RS",
         "EMCC_CFLAGS",
         "EMCMAKE",
         "EMMAKE",
