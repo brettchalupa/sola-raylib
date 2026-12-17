@@ -1,5 +1,12 @@
 # sola-raylib Changelog
 
+## v6.4.2 - December 17, 2026
+
+### Fixed
+
+- doc.rs (https://docs.rs/crate/sola-raylib/latest) doc generation, see
+  [#84](https://github.com/brettchalupa/sola-raylib/issues/84); thanks @Yoppez
+
 ## v6.4.1 - November 19, 2026
 
 ### Fixed
