@@ -377,7 +377,10 @@ pub fn get_camera_matrix2D(camera: impl Into<ffi::Camera2D>) -> Matrix {
 }
 
 impl RaylibHandle {
-    /// Get clipboard text content
+    /// Get clipboard text content.
+    ///
+    /// Returns `Ok(None)` if the clipboard is empty, contains non-text data,
+    /// or clipboard text is not supported on the current platform.
     pub fn get_clipboard_text(&self) -> Result<Option<String>, std::str::Utf8Error> {
         unsafe {
             let c = ffi::GetClipboardText();
@@ -385,7 +388,7 @@ impl RaylibHandle {
                 return Ok(None);
             }
 
-            let c = CStr::from_ptr(c as *mut c_char);
+            let c = CStr::from_ptr(c);
             c.to_str().map(|s| Some(s.to_owned()))
         }
     }

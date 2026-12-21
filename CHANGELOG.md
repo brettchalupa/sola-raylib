@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### BREAKING
+
+- **`RaylibHandle::get_clipboard_text` now returns `Result<Option<String>, std::str::Utf8Error>`**
+  instead of `Result<String, std::str::Utf8Error>`, returning `Ok(None)` when
+  raylib returns a null pointer (empty clipboard, non-text content, or
+  unsupported platform) instead of segfaulting. Fixes
+  [#88](https://github.com/brettchalupa/sola-raylib/issues/88) in
+  [#89](https://github.com/brettchalupa/sola-raylib/pull/89); thanks @Yoppez
+
 ### Added
 
 - `RaylibHandle::get_clipboard_image` safe binding for `GetClipboardImage`, see
