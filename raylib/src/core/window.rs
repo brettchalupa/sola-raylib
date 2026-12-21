@@ -2,6 +2,7 @@
 use crate::core::math::{Matrix, Ray, Vector2};
 use crate::core::{RaylibHandle, RaylibThread};
 use crate::ffi;
+use crate::texture::Image;
 use std::ffi::{CStr, CString, IntoStringError, NulError};
 use std::os::raw::c_char;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -392,6 +393,19 @@ impl RaylibHandle {
             ffi::SetClipboardText(s.as_ptr());
         }
         Ok(())
+    }
+
+    /// Get clipboard image content
+    ///
+    /// A returned `Some` always holds a valid image , meaning
+    /// [`Image::is_image_valid`] is `true`
+    pub fn get_clipboard_image(&self) -> Option<Image> {
+        let image = unsafe {
+            let raw_image = ffi::GetClipboardImage();
+            Image::from_raw(raw_image)
+        };
+
+        image.is_image_valid().then_some(image)
     }
 }
 
