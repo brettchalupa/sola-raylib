@@ -1096,7 +1096,8 @@ impl Image {
 
     /// Get clipboard image.
     ///
-    /// NOTE: Only avaliable on Windows. Do not use if you plan to compile to other platforms.
+    /// NOTE: Only available on Windows. Use [`RaylibHandle::get_clipboard_image`] instead.
+    #[deprecated = "Use `RaylibHandle::get_clipboard_image` instead."]
     #[cfg(target_os = "windows")]
     pub fn get_clipboard_image(&mut self) -> Result<Image, Error> {
         let i = unsafe { ffi::GetClipboardImage() };

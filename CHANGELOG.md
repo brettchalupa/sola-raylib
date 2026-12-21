@@ -1,5 +1,17 @@
 # sola-raylib Changelog
 
+## Unreleased
+
+### Added
+
+- `RaylibHandle::get_clipboard_image` safe binding for `GetClipboardImage`, see
+  [#90](https://github.com/brettchalupa/sola-raylib/pull/90); thanks @Yoppez
+
+### Deprecated
+
+- `Image::get_clipboard_image` (Windows-only); use
+  `RaylibHandle::get_clipboard_image` instead
+
 ## v6.4.2 - December 17, 2026
 
 ### Fixed

@@ -395,10 +395,12 @@ impl RaylibHandle {
         Ok(())
     }
 
-    /// Get clipboard image content
+    /// Get clipboard image content.
     ///
-    /// A returned `Some` always holds a valid image , meaning
-    /// [`Image::is_image_valid`] is `true`
+    /// A returned `Some` always holds a valid image, meaning
+    /// [`Image::is_image_valid`] is `true`. Returns `None` if the clipboard
+    /// does not contain an image or the current platform/backend does not
+    /// implement clipboard images.
     pub fn get_clipboard_image(&self) -> Option<Image> {
         let image = unsafe {
             let raw_image = ffi::GetClipboardImage();
