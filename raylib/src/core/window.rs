@@ -378,11 +378,15 @@ pub fn get_camera_matrix2D(camera: impl Into<ffi::Camera2D>) -> Matrix {
 
 impl RaylibHandle {
     /// Get clipboard text content
-    pub fn get_clipboard_text(&self) -> Result<String, std::str::Utf8Error> {
+    pub fn get_clipboard_text(&self) -> Result<Option<String>, std::str::Utf8Error> {
         unsafe {
             let c = ffi::GetClipboardText();
+            if c.is_null() {
+                return Ok(None);
+            }
+
             let c = CStr::from_ptr(c as *mut c_char);
-            c.to_str().map(|s| s.to_owned())
+            c.to_str().map(|s| Some(s.to_owned()))
         }
     }
 
