@@ -58,6 +58,7 @@ impl<'a> Iterator for RandSeqIterator<'a> {
 /// fn main() {
 ///     open_url("https://google.com");
 /// }
+/// ```
 pub fn open_url(url: &str) {
     let s = CString::new(url).expect("Not a string");
     unsafe {
@@ -78,7 +79,9 @@ impl RaylibHandle {
         unsafe { Image(ffi::LoadImageFromScreen()) }
     }
 
-    /// Takes a screenshot of current screen (saved a .png)
+    /// Take a screenshot of current screen
+    ///
+    /// Internal logic is shared with [Image::export_image]
     pub fn take_screenshot(&mut self, _: &RaylibThread, filename: &str) {
         let c_filename = CString::new(filename).unwrap();
         unsafe {
@@ -86,7 +89,7 @@ impl RaylibHandle {
         }
     }
 
-    /// Returns a random value between min and max (both included)
+    /// Return a random value between min and max (both included)
     /// ```ignore
     /// use sola_raylib::*;
     /// fn main() {
@@ -94,6 +97,7 @@ impl RaylibHandle {
     ///     let r = rl.get_random_value(0, 10);
     ///     println!("random value: {}", r);
     /// }
+    /// ```
     pub fn get_random_value<T: From<i32>>(&self, num: Range<i32>) -> T {
         unsafe { (ffi::GetRandomValue(num.start, num.end) as i32).into() }
     }
