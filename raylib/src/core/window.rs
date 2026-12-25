@@ -596,7 +596,7 @@ impl RaylibHandle {
         unsafe { ffi::IsWindowFocused() }
     }
 
-    /// Check if window is currently focused (only PLATFORM_DESKTOP)
+    /// Get window scale DPI factor
     #[inline]
     pub fn get_window_scale_dpi(&self) -> Vector2 {
         unsafe { ffi::GetWindowScaleDPI().into() }
